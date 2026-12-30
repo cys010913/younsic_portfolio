@@ -107,7 +107,7 @@ const ko: Translation = {
   },
   careers: [
     // { company: "[JP] 사이버커넥트2 시네마틱 애니메이터", period: "2027~" },
-    { company: "LOCUS 퇴마록 2 3D 애니메이터(freelance)", period: "2026" },
+    { company: "LOCUS <퇴마록 2> 3D 애니메이터(freelance)", period: "2026" },
     { company: "펄어비스 PA 모션팀 2025 하계 현장실습 2개월 과정 수료", period: "2025" },
   ],
   experiences: [
@@ -221,7 +221,7 @@ const en: Translation = {
   },
   careers: [
     // { company: "[JP] CyberConnect2 Cinematic Animator", period: "2027~" },
-    { company: "LOCUS Exorcism Chronicles 2 3D Animator (freelance)", period: "2026" },
+    { company: "LOCUS <Exorcism Chronicles 2> 3D Animator (freelance)", period: "2026" },
     { company: "Completed Pearl Abyss PA Motion Team 2-month summer internship program (2025)", period: "2025" },
   ],
   experiences: [
@@ -335,7 +335,7 @@ const ja: Translation = {
   },
   careers: [
     // { company: "[JP] サイバーコネクトツー（CyberConnect2）シネマティックアニメーター", period: "2027~" },
-    { company: "LOCUS 退魔録2 3Dアニメーター(freelance)", period: "2026" },
+    { company: "LOCUS 「退魔録2」 3Dアニメーター(freelance)", period: "2026" },
     { company: "PEARL ABYSS PAモーションチーム 2025夏季現場実習 2ヶ月課程修了", period: "2025" },
   ],
   experiences: [
