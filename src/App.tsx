@@ -1,7 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeaturedReel } from './components/FeaturedReel';
 import { Profile } from './components/Profile';
@@ -91,8 +90,6 @@ function PortfolioApp() {
 
   return (
     <div className="relative selection:bg-black selection:text-white bg-[#F9F9F7] overflow-x-hidden">
-      <Navbar />
-      
       <main>
         <FeaturedReel />
         <Hero />

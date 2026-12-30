@@ -7,15 +7,25 @@ interface VideoPlayerProps {
   url: string;
   title: string;
   thumbnailSize?: number;
+  autoPlay?: boolean;
+  loop?: boolean;
 }
 
-export const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, thumbnailSize = 1280 }) => {
+export const VideoPlayer: React.FC<VideoPlayerProps> = ({
+  url,
+  title,
+  thumbnailSize = 1280,
+  autoPlay = false,
+  loop = false,
+}) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   
   const isDirectVideo = url?.toLowerCase().endsWith('.mp4');
   const thumbnailUrl = getImageUrl(url, thumbnailSize);
   const embedUrl = getEmbedUrl(url);
+  const youtubeIdMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|\/v\/|embed\/))([^?&]+)/);
+  const youtubeId = youtubeIdMatch ? youtubeIdMatch[1] : null;
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
@@ -29,30 +39,46 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, thumbnailS
   };
 
   // Use standard video tag for direct .mp4 files
-  const renderDirectVideo = (autoPlay: boolean) => (
+  const renderDirectVideo = (shouldAutoPlay: boolean) => (
     <video 
       src={url} 
       className="w-full h-full object-cover bg-black"
-      controls={isPlaying || !isMobile}
-      autoPlay={autoPlay}
+      controls={isPlaying || !isMobile || shouldAutoPlay}
+      autoPlay={shouldAutoPlay}
       muted={!isPlaying}
-      loop
+      loop={loop || shouldAutoPlay}
       playsInline
     />
   );
 
-  const renderEmbedVideo = (autoPlay: boolean) => {
+  const renderEmbedVideo = (shouldAutoPlay: boolean) => {
     const isYouTube = embedUrl.includes('youtube.com') || embedUrl.includes('youtu.be');
-    const finalUrl = autoPlay 
-      ? `${embedUrl}${embedUrl.includes('?') ? '&' : '?'}autoplay=1${isYouTube ? '&mute=1&playsinline=1' : ''}` 
-      : embedUrl;
+    let finalUrl = embedUrl;
+
+    if (isYouTube) {
+      const params = new URLSearchParams();
+      params.set('rel', '0');
+      params.set('modestbranding', '1');
+      params.set('playsinline', '1');
+      if (shouldAutoPlay) {
+        params.set('autoplay', '1');
+        params.set('mute', '1');
+      }
+      if (loop && youtubeId) {
+        params.set('loop', '1');
+        params.set('playlist', youtubeId);
+      }
+      finalUrl = `${embedUrl}${embedUrl.includes('?') ? '&' : '?'}${params.toString()}`;
+    } else if (shouldAutoPlay) {
+      finalUrl = `${embedUrl}${embedUrl.includes('?') ? '&' : '?'}autoplay=1`;
+    }
 
     return (
       <div className="absolute inset-0 w-full h-full bg-black overflow-hidden flex items-center justify-center">
         <iframe 
           src={finalUrl}
           className="w-full h-full border-0 absolute inset-0 bg-black z-10"
-          allow="autoplay; fullscreen; picture-in-picture"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
           title={title}
         />
@@ -63,11 +89,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, thumbnailS
     );
   };
 
-  // Desktop: High performance direct access
-  if (!isMobile) {
+  // Desktop or opt-in autoplay showcase: render directly without tap-to-play overlay
+  if (!isMobile || autoPlay) {
     return (
       <div className="w-full h-full bg-black relative">
-        {isDirectVideo ? renderDirectVideo(true) : renderEmbedVideo(false)}
+        {isDirectVideo ? renderDirectVideo(true) : renderEmbedVideo(autoPlay)}
       </div>
     );
   }
