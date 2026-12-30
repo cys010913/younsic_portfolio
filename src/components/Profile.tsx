@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from './LanguageContext';
 
-const SHOW_CAREER = false;
+const SHOW_CAREER = true;
 
 export const Profile: React.FC = () => {
   const { t } = useLanguage();

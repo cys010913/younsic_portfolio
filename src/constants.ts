@@ -9,12 +9,12 @@ export const NAV_ITEMS = [
 ];
 
 export const CAREERS = [
-  { company: "[JP] 사이버커넥트2 시네마틱 애니메이터", period: "2027~" }
+  // { company: "[JP] 사이버커넥트2 시네마틱 애니메이터", period: "2027~" },
+  { company: "LOCUS 퇴마록 2 3D 애니메이터(freelance)", period: "2026" },
+  { company: "펄어비스 PA 모션팀 2025 하계 현장실습 2개월 과정 수료", period: "2025" },
 ];
 
 export const EXPERIENCES = [
-  { company: "LOCUS 퇴마록 2 3D 애니메이터(freelance)", period: "2026" },
-  { company: "펄어비스 PA 모션팀 2025 하계 현장실습 2개월 과정 수료", period: "2025" },
   { company: "2025 CKAF 사무국원", period: "2025" },
   { company: "UJEP(체코 우스티나트라벰 소재 대학교) 체코어 class 2개월 과정 수료", period: "2019" },
   { company: "UJEP(체코 우스티나트라벰 소재 대학교) IT class 2개월 과정 수료", period: "2019" },
