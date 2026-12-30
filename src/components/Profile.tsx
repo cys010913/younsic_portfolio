@@ -4,6 +4,8 @@ import { motion } from 'motion/react';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from './LanguageContext';
 
+const SHOW_CAREER = false;
+
 export const Profile: React.FC = () => {
   const { t } = useLanguage();
 
@@ -97,31 +99,33 @@ export const Profile: React.FC = () => {
           </div>
 
           <div className="lg:col-span-8 space-y-16">
-            <div>
-              <div className="flex items-center justify-between mb-4 lg:mb-6">
-                <p className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-30 font-mono">{t.profile.career}</p>
-                <div className="h-px flex-1 bg-black/[0.08] ml-6"></div>
+            {SHOW_CAREER && t.careers.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between mb-4 lg:mb-6">
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-30 font-mono">{t.profile.career}</p>
+                  <div className="h-px flex-1 bg-black/[0.08] ml-6"></div>
+                </div>
+                <div className="divide-y divide-black/[0.08]">
+                  {t.careers.map((item, idx) => (
+                    <motion.div 
+                      key={idx} 
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: idx * 0.1 }}
+                      className="group py-4 lg:py-5 flex flex-col md:flex-row md:items-baseline justify-between items-start transition-all hover:bg-black/[0.01] px-4 -mx-4 gap-3 lg:gap-4"
+                    >
+                      <span className="text-base md:text-xl font-display font-medium uppercase break-keep transition-all group-hover:translate-x-2 leading-tight max-w-2xl">
+                        {item.company}
+                      </span>
+                      <span className="text-[10px] font-mono font-bold opacity-30 whitespace-nowrap mt-2 md:mt-0 tracking-[0.2em]">
+                        // {item.period}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
-              <div className="divide-y divide-black/[0.08]">
-                {t.careers.map((item, idx) => (
-                  <motion.div 
-                    key={idx} 
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.1 }}
-                    className="group py-4 lg:py-5 flex flex-col md:flex-row md:items-baseline justify-between items-start transition-all hover:bg-black/[0.01] px-4 -mx-4 gap-3 lg:gap-4"
-                  >
-                    <span className="text-base md:text-xl font-display font-medium uppercase break-keep transition-all group-hover:translate-x-2 leading-tight max-w-2xl">
-                      {item.company}
-                    </span>
-                    <span className="text-[10px] font-mono font-bold opacity-30 whitespace-nowrap mt-2 md:mt-0 tracking-[0.2em]">
-                      // {item.period}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+            )}
 
             <div>
               <div className="flex items-center justify-between mb-4 lg:mb-6">
