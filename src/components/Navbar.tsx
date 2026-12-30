@@ -7,29 +7,13 @@ import { useLanguage } from './LanguageContext';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isOverDark, setIsOverDark] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useLanguage();
   
   useEffect(() => {
-    const updateNavbarState = () => {
-      setIsScrolled(window.scrollY > 50);
-      const featuredEl = document.getElementById('featured-reel');
-      if (featuredEl) {
-        const rect = featuredEl.getBoundingClientRect();
-        setIsOverDark(rect.top <= 64 && rect.bottom > 64);
-      } else {
-        setIsOverDark(false);
-      }
-    };
-
-    updateNavbarState();
-    window.addEventListener('scroll', updateNavbarState, { passive: true });
-    window.addEventListener('resize', updateNavbarState);
-    return () => {
-      window.removeEventListener('scroll', updateNavbarState);
-      window.removeEventListener('resize', updateNavbarState);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const getNavName = (id: string, defaultName: string) => {
@@ -44,41 +28,24 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const useDarkTheme = isOverDark && !isMenuOpen;
-
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-      useDarkTheme
-        ? isScrolled
-          ? 'bg-[#0A0A0A]/85 backdrop-blur-xl py-3 border-b border-white/10 text-white'
-          : 'bg-black/45 backdrop-blur-md py-3.5 md:py-4 border-b border-white/[0.08] text-white'
-        : isScrolled || isMenuOpen
-          ? 'bg-white/95 backdrop-blur-xl py-3 border-b border-black/[0.08] text-black shadow-[0_1px_0_rgba(0,0,0,0.03)]'
-          : 'bg-white/80 backdrop-blur-md py-3.5 md:py-4 border-b border-black/[0.05] text-black'
-    }`}>
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 flex justify-between items-center gap-6">
-        <motion.a 
-          href="#featured-reel"
+    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled || isMenuOpen ? 'bg-white/95 backdrop-blur-xl py-3 border-b border-black/[0.05]' : 'bg-white/50 backdrop-blur-md md:bg-transparent py-4 md:py-6'}`}>
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className={`text-lg sm:text-xl md:text-[22px] uppercase font-black tracking-[0.22em] font-mono shrink-0 transition-opacity hover:opacity-80 ${
-            useDarkTheme ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]' : 'text-black'
-          }`}
+          className="text-[18px] sm:text-xl uppercase font-bold tracking-[0.3em] font-mono mr-4"
         >
           youn_sic
-        </motion.a>
+        </motion.div>
         
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-7 xl:gap-9">
+        <div className="hidden lg:flex gap-10 overflow-x-auto no-scrollbar scroll-smooth px-2">
           {NAV_ITEMS.map((item) => (
             <a 
               key={item.id}
               href={`#${item.id}`}
-              className={`relative text-[13px] xl:text-sm uppercase tracking-[0.14em] font-bold transition-colors duration-200 whitespace-nowrap py-1.5 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:transition-all after:duration-200 ${
-                useDarkTheme
-                  ? 'text-white/85 hover:text-white after:bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]'
-                  : 'text-black/70 hover:text-black after:bg-black'
-              }`}
+              className="text-[13px] tracking-widest font-bold opacity-40 hover:opacity-100 hover:tracking-tight transition-all duration-300 whitespace-nowrap py-1"
             >
               {getNavName(item.id, item.name)}
             </a>
@@ -87,11 +54,8 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Toggle */}
         <button 
-          className={`lg:hidden p-2 -mr-2 rounded-sm transition-colors ${
-            useDarkTheme ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/5'
-          }`}
+          className="lg:hidden p-2 -mr-2"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -101,18 +65,18 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            className="lg:hidden bg-white border-t border-black/10 overflow-hidden shadow-lg"
+            exit={{ opacity: 0, y: -20 }}
+            className="md:hidden bg-white border-t border-black/5 overflow-hidden"
           >
-            <div className="flex flex-col px-6 py-4">
+            <div className="flex flex-col p-10 gap-2">
               {NAV_ITEMS.map((item) => (
                 <a 
-                  key={item.id}
+                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-base uppercase font-bold tracking-[0.22em] py-4 border-b border-black/[0.06] last:border-b-0 text-black/80 hover:text-black transition-colors"
+                  className="text-base sm:text-lg uppercase font-bold tracking-[0.4em] py-6 border-b border-black/[0.03] text-black/60 hover:text-black transition-colors"
                 >
                   {getNavName(item.id, item.name)}
                 </a>
@@ -124,4 +88,3 @@ export const Navbar: React.FC = () => {
     </nav>
   );
 };
-
