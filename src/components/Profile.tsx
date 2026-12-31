@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from './LanguageContext';
+import { EmailLink } from './EmailLink';
 
 const SHOW_CAREER = true;
 
@@ -89,9 +90,7 @@ export const Profile: React.FC = () => {
                 <div className="sm:col-span-2 lg:col-span-1 space-y-4 pt-8 border-t border-black/10 sm:border-t-0 lg:border-t lg:pt-8 lg:w-full">
                   <p className="text-[10px] sm:text-xs uppercase tracking-widest font-bold opacity-30 font-mono">{t.profile.contactInfo}</p>
                   <div className="space-y-2">
-                    <p className="text-sm sm:text-base lg:text-lg font-medium text-black/90 font-mono border-b border-black/10 pb-1 w-fit">
-                      cys010913@gmail.com
-                    </p>
+                    <EmailLink variant="light" className="text-sm sm:text-base lg:text-lg font-medium" />
                   </div>
                 </div>
               </div>
